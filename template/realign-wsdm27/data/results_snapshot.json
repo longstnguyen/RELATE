@@ -114,7 +114,7 @@
         "42": 0.5099932802822791,
         "7": 0.5138561615590137
       },
-      "relalign_mean": 0.5114473634711156,
+      "relalign_mean": 0.5114473634711157,
       "seed_deltas": {
         "23": 0.014838862359032479,
         "42": 0.014875525175056747,
@@ -210,7 +210,7 @@
         "42": 0.49301103607084185,
         "7": 0.4892482589806792
       },
-      "relalign_mean": 0.49236522661588955,
+      "relalign_mean": 0.4923652266158895,
       "seed_deltas": {
         "23": 0.017818171413688133,
         "42": 0.011884356303547006,
@@ -248,7 +248,7 @@
         "42": 0.27499248327690456,
         "7": 0.24777933261871596
       },
-      "base_mean": 0.2535396078371097,
+      "base_mean": 0.25353960783710966,
       "language": "zh",
       "mean_delta": 0.023009926004625248,
       "metric": "nDCG@10",
@@ -574,10 +574,10 @@
           "ciral_positive": null,
           "ciral_rel": null,
           "matched_port": true,
-          "miracl_base": 0.5480718778252762,
+          "miracl_base": 0.5480718778252763,
           "miracl_delta": 0.00039248712487901144,
           "miracl_positive": 1,
-          "miracl_rel": 0.5484643649501553,
+          "miracl_rel": 0.5484643649501554,
           "name": "DR.DECR",
           "seed_deltas_miracl": {
             "23": -0.004260539359062565,
@@ -595,7 +595,7 @@
           "miracl_base": 0.5399404509279974,
           "miracl_delta": -0.004278835974146504,
           "miracl_positive": 0,
-          "miracl_rel": 0.535661614953851,
+          "miracl_rel": 0.5356616149538509,
           "name": "LANCER",
           "seed_deltas_miracl": {
             "23": -0.007991109312833089,
@@ -610,10 +610,10 @@
           "ciral_positive": null,
           "ciral_rel": null,
           "matched_port": true,
-          "miracl_base": 0.5318799591295114,
+          "miracl_base": 0.5318799591295115,
           "miracl_delta": -0.0021907582433405848,
           "miracl_positive": 1,
-          "miracl_rel": 0.5296892008861709,
+          "miracl_rel": 0.5296892008861708,
           "name": "PairDistill",
           "seed_deltas_miracl": {
             "23": -0.002487114706762217,
@@ -625,7 +625,7 @@
       },
       "yo": {
         "drdecr": {
-          "ciral_base": 0.14990109206615423,
+          "ciral_base": 0.14990109206615426,
           "ciral_delta": 0.005303722095957725,
           "ciral_positive": 3,
           "ciral_rel": 0.155204814162112,
@@ -666,7 +666,7 @@
           "ciral_positive": 2,
           "ciral_rel": 0.13284874106782127,
           "matched_port": true,
-          "miracl_base": 0.6419689435537439,
+          "miracl_base": 0.641968943553744,
           "miracl_delta": 0.00816432859423418,
           "miracl_positive": 2,
           "miracl_rel": 0.6501332721479781,
@@ -765,7 +765,7 @@
       }
     }
   },
-  "generated_utc": "2026-08-21T23:50:07.607889+00:00",
+  "generated_utc": "2026-08-21T23:52:44.674596+00:00",
   "headline": {
     "fully_revalidated_settings": 8,
     "interpretation": "descriptive direction replication over currently revalidated fixed cells; no pooled significance test",
@@ -803,7 +803,7 @@
       "backbone": "X-MOD-b",
       "exp_mean_ce": {
         "mlm": 7.213344657231958,
-        "point": 7.42066985072467,
+        "point": 7.420669850724667,
         "rel": 7.36653171139709
       },
       "heldout": "data/proc/ppl_vi_heldout_v2.jsonl",
@@ -824,7 +824,7 @@
       "exp_mean_ce": {
         "mlm": 13.411920125723123,
         "point": 13.99319423361436,
-        "rel": 13.853828011268693
+        "rel": 13.853828011268687
       },
       "heldout": "data/proc/ppl_id_heldout_v2.jsonl",
       "language": "id",
@@ -844,7 +844,7 @@
       "exp_mean_ce": {
         "mlm": 14.904054706536028,
         "point": 15.56061284796783,
-        "rel": 15.39073539335712
+        "rel": 15.390735393357113
       },
       "heldout": "data/proc/ppl_th_heldout_v2.jsonl",
       "language": "th",
@@ -863,7 +863,7 @@
       "backbone": "X-MOD-b",
       "exp_mean_ce": {
         "mlm": 14.446501228322441,
-        "point": 14.941354934899717,
+        "point": 14.94135493489971,
         "rel": 14.67718639923133
       },
       "heldout": "data/proc/ppl_zh_heldout_v2.jsonl",
@@ -884,7 +884,7 @@
       "exp_mean_ce": {
         "mlm": 7.952873979939795,
         "point": 9.16159983536729,
-        "rel": 8.461316278676492
+        "rel": 8.461316278676488
       },
       "heldout": "data/proc/ppl_yo_heldout_v2.jsonl",
       "language": "yo",
@@ -985,11 +985,11 @@
       "backbone": "X-MOD-base",
       "language": "vi",
       "learned_arm_seeds": 3,
-      "mlm_mean": 0.5284770192459955,
+      "mlm_mean": 0.5284770192459954,
       "oracle": 0.5410421217680376,
       "point_mean": 0.4970235385945833,
       "reference_protocol": "fixed single evaluation",
-      "relate_mean": 0.5114473634711156,
+      "relate_mean": 0.5114473634711157,
       "relate_minus_point": 0.014423824876532395,
       "source_route_reuse": 0.5064749509402761
     },
@@ -1013,7 +1013,7 @@
       "oracle": 0.5788243886826377,
       "point_mean": 0.47672976444766074,
       "reference_protocol": "fixed single evaluation",
-      "relate_mean": 0.49236522661588955,
+      "relate_mean": 0.4923652266158895,
       "relate_minus_point": 0.015635462168228715,
       "source_route_reuse": 0.5045904208690309
     },
@@ -1023,7 +1023,7 @@
       "learned_arm_seeds": 3,
       "mlm_mean": 0.22811943563024448,
       "oracle": 0.34781360735210215,
-      "point_mean": 0.2535396078371097,
+      "point_mean": 0.25353960783710966,
       "reference_protocol": "fixed single evaluation",
       "relate_mean": 0.2765495338417349,
       "relate_minus_point": 0.023009926004625248,
@@ -1119,7 +1119,7 @@
       "ciral_positive": 2,
       "ciral_rel": 0.13284874106782127,
       "matched_port": true,
-      "miracl_base": 0.6419689435537439,
+      "miracl_base": 0.641968943553744,
       "miracl_delta": 0.00816432859423418,
       "miracl_positive": 2,
       "miracl_rel": 0.6501332721479781,
@@ -1150,7 +1150,7 @@
       "setting": "yo"
     },
     {
-      "ciral_base": 0.14990109206615423,
+      "ciral_base": 0.14990109206615426,
       "ciral_delta": 0.005303722095957725,
       "ciral_positive": 3,
       "ciral_rel": 0.155204814162112,
@@ -1185,10 +1185,10 @@
       "ciral_positive": null,
       "ciral_rel": null,
       "matched_port": true,
-      "miracl_base": 0.5318799591295114,
+      "miracl_base": 0.5318799591295115,
       "miracl_delta": -0.0021907582433405848,
       "miracl_positive": 1,
-      "miracl_rel": 0.5296892008861709,
+      "miracl_rel": 0.5296892008861708,
       "name": "PairDistill",
       "seed_deltas_miracl": {
         "23": -0.002487114706762217,
@@ -1206,7 +1206,7 @@
       "miracl_base": 0.5399404509279974,
       "miracl_delta": -0.004278835974146504,
       "miracl_positive": 0,
-      "miracl_rel": 0.535661614953851,
+      "miracl_rel": 0.5356616149538509,
       "name": "LANCER",
       "seed_deltas_miracl": {
         "23": -0.007991109312833089,
@@ -1221,10 +1221,10 @@
       "ciral_positive": null,
       "ciral_rel": null,
       "matched_port": true,
-      "miracl_base": 0.5480718778252762,
+      "miracl_base": 0.5480718778252763,
       "miracl_delta": 0.00039248712487901144,
       "miracl_positive": 1,
-      "miracl_rel": 0.5484643649501553,
+      "miracl_rel": 0.5484643649501554,
       "name": "DR.DECR",
       "seed_deltas_miracl": {
         "23": -0.004260539359062565,
@@ -2748,7 +2748,7 @@
         "42": 0.2004503589677527,
         "7": 0.20070033596636133
       },
-      "scale_mean": 0.20366209264954369,
+      "scale_mean": 0.2036620926495437,
       "scale_minus_point_by_seed": {
         "23": 0.015434430687545464,
         "42": 0.005036280930193315,
