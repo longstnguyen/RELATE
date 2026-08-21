@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relate-xir"
+version = "0.1.0"
+description = "Relational geometry alignment for post-hoc language expansion of retrievers"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "datasets>=2.21",
+  "huggingface-hub>=0.24",
+  "numpy>=2.0",
+  "pyarrow>=17",
+  "torch>=2.6",
+  "tqdm>=4.66",
+  "transformers>=4.45,<6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

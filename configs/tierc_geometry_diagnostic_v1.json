@@ -1,0 +1,56 @@
+{
+  "schema": "tierc-geometry-diagnostic-v1",
+  "role": "post-hoc report-only diagnostic; never part of the 24/24 headline",
+  "retrieval_scores_observed_before_lock": true,
+  "new_geometry_scores_observed_before_lock": false,
+  "model": "xlm-roberta-large",
+  "model_revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+  "retriever": "runs/ret_xlmrL_v2/retriever_last.pt",
+  "retriever_sha256": "54d2bc394cba7ad9af84c78f7c1f920abbd9860d46f1d414778ab199ea835b02",
+  "retriever_step": 40000,
+  "source_language": "en_XX",
+  "heldout_source": "flores_devtest",
+  "n_heldout": 256,
+  "row_order": "sha256(nfkc_casefold_whitespace_normalized_english)",
+  "max_length": 128,
+  "encode_batch": 16,
+  "geometry_block_size": 8,
+  "pooling": "attention-mask mean, then L2 normalize",
+  "precision": "bf16 model forward; fp32 pooling and metrics",
+  "methods": ["pairdistill", "lancer", "drdecr"],
+  "seeds": [42, 7, 23],
+  "arms": ["base", "rel"],
+  "languages": {
+    "yo": {
+      "target_language": "yo_NG",
+      "parallel": "data/raw/parallel/en-yo.jsonl",
+      "manifest": "data/proc/realign_td_hard_manifest.jsonl",
+      "manifest_sha256": "79b44d6c3ad8bb651ad1e4229012662c77d04e10c1a51c0ce065c94e4fbf9975"
+    },
+    "sw": {
+      "target_language": "sw_NEW",
+      "parallel": "data/proc/parallel_en-sw_matched.jsonl",
+      "manifest": "data/proc/published_port_sw_manifest.jsonl",
+      "manifest_sha256": "cef62628c8267e8061b73e60ac728fdb81d09a6f83c55d328114fd26d4a85613"
+    },
+    "zh": {
+      "target_language": "zh_NEW",
+      "parallel": "data/proc/parallel_en-zh_matched.jsonl",
+      "manifest": "data/proc/published_port_zh_manifest_v2.jsonl",
+      "manifest_sha256": "3e8a759f5ed71e57694ee9a73f9b01655c5a0e6cd9c005cf69aa89a46a5ce223"
+    }
+  },
+  "adapter_template": "runs/port_{lang}_{method}_{arm}_s{seed}/adapter_target.pt",
+  "output": "runs/tierc_geometry_diagnostic_v1.jsonl",
+  "summary_json": "runs/tierc_geometry_diagnostic_v1.summary.json",
+  "summary_markdown": "runs/tierc_geometry_diagnostic_v1.summary.md",
+  "analysis": {
+    "retrieval_metric": "MIRACL nDCG@10",
+    "prespecified_associations": [
+      "Spearman(base_relational_error, rel_minus_base_retrieval_delta)",
+      "Spearman(base_minus_rel_relational_error, rel_minus_base_retrieval_delta)"
+    ],
+    "resolutions": ["27 seed-level pairs", "9 method-language means"],
+    "inference": "descriptive only; no p-values or tuned thresholds"
+  }
+}

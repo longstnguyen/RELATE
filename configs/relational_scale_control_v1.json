@@ -1,0 +1,70 @@
+{
+  "schema": "xir.relational_scale_control.v1",
+  "locked_at": "2026-08-21",
+  "affected_scores_observed_before_lock": false,
+  "question": "Does the full relational target add value beyond matching only the frozen teacher batch's mean off-diagonal cosine?",
+  "control": {
+    "name": "mean-scale",
+    "definition": "For every shuffled minibatch, minimize the squared difference between the student and detached teacher mean off-diagonal cosine.",
+    "preserves_from_teacher": [
+      "mean off-diagonal cosine"
+    ],
+    "withholds_from_teacher": [
+      "sentence-to-relation correspondence",
+      "individual off-diagonal targets",
+      "off-diagonal value distribution",
+      "Gram spectrum"
+    ],
+    "rng": "the scalar reduction consumes no RNG"
+  },
+  "comparison": {
+    "point": "existing MLM+point arm with rel_weight=0",
+    "scale": "new MLM+point arm with rel_weight=1 and rel_target=mean-scale",
+    "cyclic": "existing MLM+point arm with rel_weight=1 and rel_target=cyclic-shift",
+    "true": "existing MLM+point+RELATE arm with rel_weight=1 and rel_target=teacher"
+  },
+  "scope": {
+    "backbone": "xlm-roberta-large",
+    "backbone_revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+    "language": "Yoruba",
+    "source_language": "en_XX",
+    "target_language": "yo_NG",
+    "seeds": [42, 7, 23],
+    "steps": 20000,
+    "batch_size": 16,
+    "mlm_batch_size": 8,
+    "learning_rate": 0.0001,
+    "warmup": 500,
+    "align_weight": 1.0,
+    "rel_weight": 1.0,
+    "mlm_weight": 1.0,
+    "precision": "bf16"
+  },
+  "evaluation": [
+    {"dataset": "MIRACL Yoruba", "metric": "nDCG@10", "queries": 119},
+    {"dataset": "CIRAL Yoruba", "metric": "nDCG@20", "queries": 554}
+  ],
+  "decision_rule": "Run and report all three seeds on both datasets without a score-dependent continuation gate. This review-driven mechanism ablation is outside the predeclared primary 24-comparison block.",
+  "frozen_artifacts": {
+    "retriever": {
+      "path": "runs/ret_xlmrL_v2/retriever_last.pt",
+      "sha256": "54d2bc394cba7ad9af84c78f7c1f920abbd9860d46f1d414778ab199ea835b02"
+    },
+    "parallel": {
+      "path": "data/raw/parallel/en-yo.jsonl",
+      "sha256": "a0511e84ea67277f822c243184c2c270c17a65af00cf8eb870e136134a88c5eb"
+    },
+    "mono": {
+      "path": "data/proc/mono_yo_clean.jsonl",
+      "sha256": "25c40204234ba3e27f21d43480526832efc519e2b7756047b8e1b7e56d8d2339"
+    },
+    "trainer": {
+      "path": "src/xir/training/train_adapter_on_retriever_scale.py",
+      "sha256": "178b117cac70260d22ccfaf500cf811c72abfdff6ee0f906d63b2064ddf01077"
+    },
+    "unit_test": {
+      "path": "scripts/test_relational_scale_control.py",
+      "sha256": "bf27cf9c683a4887759e7114027040199aaf59fbd53ee96bbf922a5e3911fe98"
+    }
+  }
+}

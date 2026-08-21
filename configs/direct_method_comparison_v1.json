@@ -1,0 +1,71 @@
+{
+  "protocol": "wsdm27-realign-v1",
+  "label": "matched-full-method-comparison",
+  "locked_at": "2026-08-14T12:36:21+08:00",
+  "amendment_status": {
+    "core_scores_observed": true,
+    "yoruba_hard_ce_pair_scores_observed": true,
+    "published_port_scores_observed": false,
+    "swahili_chinese_direct_scores_observed": false
+  },
+  "amendments": [
+    {
+      "at": "2026-08-15T09:02:00+08:00",
+      "swahili_chinese_direct_scores_observed": false,
+      "change": "advance the source-pack contract hash after the pre-score Chinese fallback quality repair and content freeze; direct objectives, cells, seeds, budget and order are unchanged"
+    },
+    {
+      "at": "2026-08-18T08:45:00+08:00",
+      "swahili_chinese_direct_scores_observed": true,
+      "change": "invalidate and rerun both Chinese hard-CE arms for all three seeds after the source-pack audit found one final-evaluation query in training; use the outcome-independent eval-clean v2 manifest and retain the original objective, seeds, initialization, order and fixed 20k budget"
+    }
+  ],
+  "rationale": "Complete the standalone hard-CE versus hard-CE+RelAlign system rows on the exact common resource pack; the pre-existing 54 cells answer M versus M+RelAlign but do not alone provide a three-language full method-versus-method table.",
+  "common": {
+    "backbone": "xlm-roberta-large",
+    "model_revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+    "retriever": "runs/ret_xlmrL_v2/retriever_last.pt",
+    "retriever_sha256": "54d2bc394cba7ad9af84c78f7c1f920abbd9860d46f1d414778ab199ea835b02",
+    "retriever_step": 40000,
+    "source_language": "en_XX",
+    "trainable": "target_adapter_only",
+    "trainable_parameters": 3220992,
+    "updates": 20000,
+    "batch_size": 8,
+    "learning_rate": 0.0001,
+    "warmup": 500,
+    "seeds": [42, 7, 23],
+    "release": "fixed_final_checkpoint_all_cells_no_score_gate",
+    "trainer": "src/xir/training/train_realign_td.py",
+    "trainer_sha256": "48e42362eb34deb585fc0c87fc04b06c4a93653965bb265c031c493b49f24bc2",
+    "source_pack_contract": "configs/published_ports_v1.json",
+    "source_pack_contract_sha256": "9e3953037e870ae47120bb508c57aeaaba35cc55f5c6853ff06aae4148e04f13"
+  },
+  "arms": {
+    "base": {
+      "trainer_arm": "translate_train",
+      "weights": {"point": 0.0, "rel": 0.0, "rank": 0.0, "hard": 1.0},
+      "paper_label": "hard-CE"
+    },
+    "rel": {
+      "trainer_arm": "translate_realign",
+      "weights": {"point": 0.0, "rel": 1.0, "rank": 0.0, "hard": 1.0},
+      "paper_label": "hard-CE+RelAlign"
+    }
+  },
+  "existing_yoruba_rows": {
+    "manifest_sha256": "79b44d6c3ad8bb651ad1e4229012662c77d04e10c1a51c0ce065c94e4fbf9975",
+    "base_run_prefix": "runs/lang_xlmrL_hard_td_translate_train_s",
+    "rel_run_prefix": "runs/lang_xlmrL_hard_td_translate_realign_s",
+    "counted_in_original_explicit_negative_extension": true
+  },
+  "new_cells": {
+    "languages": {
+      "sw": {"target_module": "sw_NEW", "manifest_key": "sw"},
+      "zh": {"target_module": "zh_NEW", "manifest_key": "zh"}
+    },
+    "arms": ["base", "rel"],
+    "seeds": [42, 7, 23],
+    "count": 12
+  }
+}

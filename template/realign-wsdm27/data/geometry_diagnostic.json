@@ -1,0 +1,1524 @@
+{
+ "schema": "relate-geometry-diagnostic-v1",
+ "role": "report-only post-hoc diagnostic on frozen final checkpoints",
+ "may_select_checkpoints_or_hyperparameters": false,
+ "precision": "fp32 (cpu)",
+ "heldout_split": "flores_devtest",
+ "n_heldout": 256,
+ "block_size": 16,
+ "retriever": "runs/ret_xlmrL_v2/retriever_last.pt",
+ "retriever_sha256": "54d2bc394cba7ad9af84c78f7c1f920abbd9860d46f1d414778ab199ea835b02",
+ "languages": {
+  "id": {
+   "backbone": "xmod",
+   "target_language": "id_NEW",
+   "parallel": "data/proc/parallel_en-id_matched.jsonl",
+   "parallel_sha256": "91d08e1adf8030e42a747aea651d3440cb048fd88256254db14dddf595359a8f",
+   "retriever_step": 40000,
+   "block_size": 32,
+   "arms": {
+    "mlm": {
+     "run": "runs/lang_id_clean_mlm_s42",
+     "adapter_sha256": "a3c2574acb5165e677491e4104e6f1078228ca328be886501f90a908b8f2a50a",
+     "objective": {
+      "mode": "mlm",
+      "align_weight": 1.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.91015625,
+      "acc@10": 0.99609375,
+      "cos_gold": 0.6933740377426147
+     },
+     "rel_error": 0.06067858589813113,
+     "offdiag_cos": 0.8392290696501732,
+     "offdiag_cos_teacher": 0.5992267057299614,
+     "n_blocks": 8
+    },
+    "point": {
+     "run": "runs/lang_id_clean_point_s42",
+     "adapter_sha256": "8d437a9befce53714761fda34867ffafa2420364bc912a9c9782a35256316f9c",
+     "objective": {
+      "mode": "align",
+      "align_weight": 1.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.9765625,
+      "acc@10": 1.0,
+      "cos_gold": 0.68876051902771
+     },
+     "rel_error": 0.06260982528328896,
+     "offdiag_cos": 0.3594457432627678,
+     "offdiag_cos_teacher": 0.5992267057299614,
+     "n_blocks": 8
+    },
+    "rel": {
+     "run": "runs/lang_id_clean_rel_s42",
+     "adapter_sha256": "3498071199a771216a5737e563ea3e9afb77dac0f69531ad16a2e58a751634c1",
+     "objective": {
+      "mode": "align",
+      "align_weight": 1.0,
+      "rel_weight": 1.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.984375,
+      "acc@10": 1.0,
+      "cos_gold": 0.7835655212402344
+     },
+     "rel_error": 0.021343707805499434,
+     "offdiag_cos": 0.4646061211824417,
+     "offdiag_cos_teacher": 0.5992267057299614,
+     "n_blocks": 8
+    }
+   },
+   "figure": {
+    "sentences": [
+     {
+      "en": "According to the lawsuit, waste from the UN camp was not properly sanitized, causing bacteria to enter the tributary of the Artibonite River, one of Haiti's largest.",
+      "tgt": "Menurut gugatan tersebut, limbah dari kamp PBB tidak disanitasikan secara benar sehingga menyebabkan bakteri memasuki anak Sungai Aronitie, salah satu sungai terbesar Haiti."
+     },
+     {
+      "en": "A former Filipino policeman has kept Hong Kong tourists hostage by hijacking their bus in Manila, the capital of the Philippines.",
+      "tgt": "Mantan polisi Filipina menawan turis Hong Kong dengan cara membajak bus di Manila, ibu kota Filipina."
+     },
+     {
+      "en": "Britain mined international waters to prevent any ships from entering entire sections of ocean, causing danger to even neutral ships.",
+      "tgt": "Britania memasang ranjau di perairan internasional untuk mencegah kapal memasuki seluruh bagian samudera, membahayakan kapal-kapal netral sekalipun."
+     },
+     {
+      "en": "Re-entry shock comes on sooner than culture shock (there's less of a honeymoon phase), lasts longer, and can be more severe.",
+      "tgt": "Gegar masuk kembali lebih cepat daripada gegar budaya (lebih sedikit daripada fase bulan madu), bertahan lebih lama, dan bisa lebih parah."
+     },
+     {
+      "en": "Four skiers in the women's sitting group failed to finish their runs, and 45 of the 117 total skiers in the Giant Slalom failed to rank in the race.",
+      "tgt": "Empat pemain ski di grup duduk putri gagal menyelesaikan giliran mereka, sedangkan 45 dari total 117 pemain ski di Giant Slalom gagal meraih peringkat dalam lomba ini."
+     },
+     {
+      "en": "At the beginning dress was heavily influenced by the Byzantine culture in the east.",
+      "tgt": "Pada awalnya, pakaian sangat dipengaruhi oleh budaya Bizantium di timur."
+     }
+    ],
+    "gram_en": [
+     [
+      0.9999999403953552,
+      0.6699116826057434,
+      0.7528549432754517,
+      0.6776856184005737,
+      0.5551031827926636,
+      0.6395765542984009
+     ],
+     [
+      0.6699116826057434,
+      0.9999998807907104,
+      0.6509544849395752,
+      0.575941801071167,
+      0.5456607937812805,
+      0.6033636331558228
+     ],
+     [
+      0.7528549432754517,
+      0.6509544849395752,
+      0.9999998807907104,
+      0.6396607160568237,
+      0.5569761991500854,
+      0.6052412986755371
+     ],
+     [
+      0.6776856184005737,
+      0.575941801071167,
+      0.6396607160568237,
+      0.9999999403953552,
+      0.5859462022781372,
+      0.6064897179603577
+     ],
+     [
+      0.5551031827926636,
+      0.5456607937812805,
+      0.5569761991500854,
+      0.5859462022781372,
+      0.9999999403953552,
+      0.5462328195571899
+     ],
+     [
+      0.6395765542984009,
+      0.6033636331558228,
+      0.6052412986755371,
+      0.6064897179603577,
+      0.5462328195571899,
+      0.9999998807907104
+     ]
+    ],
+    "gram": {
+     "mlm": [
+      [
+       0.9999998807907104,
+       0.8797124028205872,
+       0.8942055106163025,
+       0.8775196075439453,
+       0.8538994193077087,
+       0.8452062606811523
+      ],
+      [
+       0.8797124028205872,
+       1.0,
+       0.870934247970581,
+       0.8260102868080139,
+       0.8509223461151123,
+       0.8036372661590576
+      ],
+      [
+       0.8942055106163025,
+       0.870934247970581,
+       0.9999998807907104,
+       0.8383297920227051,
+       0.8262415528297424,
+       0.8304969668388367
+      ],
+      [
+       0.8775196075439453,
+       0.8260102868080139,
+       0.8383297920227051,
+       1.0000001192092896,
+       0.814740777015686,
+       0.8241860866546631
+      ],
+      [
+       0.8538994193077087,
+       0.8509223461151123,
+       0.8262415528297424,
+       0.814740777015686,
+       0.9999998807907104,
+       0.8117932677268982
+      ],
+      [
+       0.8452062606811523,
+       0.8036372661590576,
+       0.8304969668388367,
+       0.8241860866546631,
+       0.8117932677268982,
+       0.9999998807907104
+      ]
+     ],
+     "point": [
+      [
+       1.0,
+       0.4296095669269562,
+       0.5502779483795166,
+       0.44346559047698975,
+       0.37147292494773865,
+       0.39689207077026367
+      ],
+      [
+       0.4296095669269562,
+       0.9999999403953552,
+       0.4648529887199402,
+       0.24985843896865845,
+       0.33280259370803833,
+       0.3436017334461212
+      ],
+      [
+       0.5502779483795166,
+       0.4648529887199402,
+       1.0,
+       0.2730293273925781,
+       0.30023401975631714,
+       0.32832568883895874
+      ],
+      [
+       0.44346559047698975,
+       0.24985843896865845,
+       0.2730293273925781,
+       0.9999999403953552,
+       0.2776680588722229,
+       0.4210543930530548
+      ],
+      [
+       0.37147292494773865,
+       0.33280259370803833,
+       0.30023401975631714,
+       0.2776680588722229,
+       1.0,
+       0.2775842547416687
+      ],
+      [
+       0.39689207077026367,
+       0.3436017334461212,
+       0.32832568883895874,
+       0.4210543930530548,
+       0.2775842547416687,
+       0.9999999403953552
+      ]
+     ],
+     "rel": [
+      [
+       0.9999999403953552,
+       0.5409316420555115,
+       0.630238950252533,
+       0.5653598308563232,
+       0.48321032524108887,
+       0.5030028820037842
+      ],
+      [
+       0.5409316420555115,
+       1.000000238418579,
+       0.5485162138938904,
+       0.3821508288383484,
+       0.4359801709651947,
+       0.4367506802082062
+      ],
+      [
+       0.630238950252533,
+       0.5485162138938904,
+       1.0,
+       0.3988320231437683,
+       0.4066500663757324,
+       0.422762930393219
+      ],
+      [
+       0.5653598308563232,
+       0.3821508288383484,
+       0.3988320231437683,
+       0.9999999403953552,
+       0.4180891513824463,
+       0.5112396478652954
+      ],
+      [
+       0.48321032524108887,
+       0.4359801709651947,
+       0.4066500663757324,
+       0.4180891513824463,
+       1.0,
+       0.3808557987213135
+      ],
+      [
+       0.5030028820037842,
+       0.4367506802082062,
+       0.422762930393219,
+       0.5112396478652954,
+       0.3808557987213135,
+       1.0
+      ]
+     ]
+    }
+   },
+   "offdiag_cos_teacher": 0.5992267057299614
+  },
+  "vi": {
+   "backbone": "xmod",
+   "target_language": "vi_NEW",
+   "parallel": "data/proc/parallel_en-vi_matched.jsonl",
+   "parallel_sha256": "b135c76be4c765a97022e28feeafa6e1f85f8a00bc6a64a2103872f34c8c3ed7",
+   "retriever_step": 40000,
+   "block_size": 32,
+   "arms": {
+    "mlm": {
+     "run": "runs/lang_vi_clean_mlm_s42",
+     "adapter_sha256": "ed24fe4ecf1e6fb9d03b9413b4e1ef6120b7244fd3bf5911acf7bc131e563d7e",
+     "objective": {
+      "mode": "mlm",
+      "align_weight": 1.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.87109375,
+      "acc@10": 0.9921875,
+      "cos_gold": 0.624955952167511
+     },
+     "rel_error": 0.06380989123135805,
+     "offdiag_cos": 0.841620072722435,
+     "offdiag_cos_teacher": 0.5950597524642944,
+     "n_blocks": 8
+    },
+    "point": {
+     "run": "runs/lang_vi_clean_point_s42",
+     "adapter_sha256": "c75e4713412b8060a5713ad13bcdfd57599205ac63e2f685b729158e1f967a61",
+     "objective": {
+      "mode": "align",
+      "align_weight": 1.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.96875,
+      "acc@10": 1.0,
+      "cos_gold": 0.6532999277114868
+     },
+     "rel_error": 0.065042267087847,
+     "offdiag_cos": 0.3516259230673313,
+     "offdiag_cos_teacher": 0.5950597524642944,
+     "n_blocks": 8
+    },
+    "rel": {
+     "run": "runs/lang_vi_clean_rel_s42",
+     "adapter_sha256": "f351efa766723ec49972508948f649c6534a6557d24ef3ae38cbd6bad7a8a35f",
+     "objective": {
+      "mode": "align",
+      "align_weight": 1.0,
+      "rel_weight": 1.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.9765625,
+      "acc@10": 1.0,
+      "cos_gold": 0.7523059248924255
+     },
+     "rel_error": 0.023363444721326232,
+     "offdiag_cos": 0.4545164741575718,
+     "offdiag_cos_teacher": 0.5950597524642944,
+     "n_blocks": 8
+    }
+   },
+   "figure": {
+    "sentences": [
+     {
+      "en": "Atoms are so incredibly tiny that trillions of them could fit into the period at the end of this sentence.",
+      "tgt": "Các nguyên tử nhỏ đến mức hàng ngàn tỷ nguyên tử có thể chỉ lớn bằng một dấu chấm ở cuối câu này."
+     },
+     {
+      "en": "Their disciplined defence, ball handling skills and excellent team work made them stand out and it was clear that this was the team to beat.",
+      "tgt": "Sự kỷ luật trong phòng thủ, khả năng xử lý bóng và tính đồng đội tuyệt vời khiến họ khác biệt và rõ ràng đây là đội hình chiến thắng."
+     },
+     {
+      "en": "The concept came from China where plum blossoms were the flower of choice.",
+      "tgt": "Khái niệm này bắt nguồn từ Trung Quốc nơi hoa mận là loài hoa được ưa thích."
+     },
+     {
+      "en": "Police said they suspect an alleged Daesh (ISIL) militant of responsibility for the attack.",
+      "tgt": "Cảnh sát nói họ tình nghi một dân quân Daesh (ISIL) chịu trách nhiệm về vụ tấn công."
+     },
+     {
+      "en": "The Plitvice Lakes national park is heavily forested, mainly with beech, spruce, and fir trees, and features a mixture of Alpine and Mediterranean vegetation.",
+      "tgt": "Công viên quốc gia Plitvice Lakes có khu rừng rậm rạp, chủ yếu là cây sồi, cây vân sam và cây linh sam và cùng với sự pha trộn thảm thực vật của vùng Alps và Địa Trung Hải."
+     },
+     {
+      "en": "She is in custody pending indictment and trial, but any eyewitness evidence may be tainted because her image has been widely published.",
+      "tgt": "Cô ấy hiện bị tạm giữ chờ cáo trạng và xét xử, nhưng mọi bằng chứng của chứng nhân có thể bị hủy vì hình ảnh của cô ấy đã được công bố rộng rãi."
+     }
+    ],
+    "gram_en": [
+     [
+      1.0,
+      0.5715864896774292,
+      0.5845803618431091,
+      0.5736985802650452,
+      0.5548866391181946,
+      0.5487620830535889
+     ],
+     [
+      0.5715864896774292,
+      0.9999998807907104,
+      0.49939119815826416,
+      0.6306893825531006,
+      0.5078048706054688,
+      0.5878814458847046
+     ],
+     [
+      0.5845803618431091,
+      0.49939119815826416,
+      1.0,
+      0.4444582462310791,
+      0.6198263168334961,
+      0.45792776346206665
+     ],
+     [
+      0.5736985802650452,
+      0.6306893825531006,
+      0.4444582462310791,
+      1.0,
+      0.4791783094406128,
+      0.6809676289558411
+     ],
+     [
+      0.5548866391181946,
+      0.5078048706054688,
+      0.6198263168334961,
+      0.4791783094406128,
+      1.0000001192092896,
+      0.5016821026802063
+     ],
+     [
+      0.5487620830535889,
+      0.5878814458847046,
+      0.45792776346206665,
+      0.6809676289558411,
+      0.5016821026802063,
+      1.0000001192092896
+     ]
+    ],
+    "gram": {
+     "mlm": [
+      [
+       1.0000001192092896,
+       0.8528324365615845,
+       0.8327908515930176,
+       0.8276208639144897,
+       0.8215713500976562,
+       0.8360130786895752
+      ],
+      [
+       0.8528324365615845,
+       0.9999998807907104,
+       0.8361480236053467,
+       0.8471531867980957,
+       0.8342203497886658,
+       0.8502597808837891
+      ],
+      [
+       0.8327908515930176,
+       0.8361480236053467,
+       1.0000001192092896,
+       0.8553592562675476,
+       0.8743244409561157,
+       0.847078263759613
+      ],
+      [
+       0.8276208639144897,
+       0.8471531867980957,
+       0.8553592562675476,
+       0.9999999403953552,
+       0.8332348465919495,
+       0.8886858820915222
+      ],
+      [
+       0.8215713500976562,
+       0.8342203497886658,
+       0.8743244409561157,
+       0.8332348465919495,
+       0.9999999403953552,
+       0.8098399639129639
+      ],
+      [
+       0.8360130786895752,
+       0.8502597808837891,
+       0.847078263759613,
+       0.8886858820915222,
+       0.8098399639129639,
+       1.0
+      ]
+     ],
+     "point": [
+      [
+       0.9999999403953552,
+       0.2635451853275299,
+       0.3085770606994629,
+       0.24335359036922455,
+       0.3863908648490906,
+       0.174498051404953
+      ],
+      [
+       0.2635451853275299,
+       1.0,
+       0.3482373356819153,
+       0.36718428134918213,
+       0.328921914100647,
+       0.2174035906791687
+      ],
+      [
+       0.3085770606994629,
+       0.3482373356819153,
+       0.9999998807907104,
+       0.3122347295284271,
+       0.6123881340026855,
+       0.26209956407546997
+      ],
+      [
+       0.24335359036922455,
+       0.36718428134918213,
+       0.3122347295284271,
+       1.0,
+       0.27867406606674194,
+       0.3875380754470825
+      ],
+      [
+       0.3863908648490906,
+       0.328921914100647,
+       0.6123881340026855,
+       0.27867406606674194,
+       0.9999999403953552,
+       0.22079311311244965
+      ],
+      [
+       0.174498051404953,
+       0.2174035906791687,
+       0.26209956407546997,
+       0.3875380754470825,
+       0.22079311311244965,
+       1.0
+      ]
+     ],
+     "rel": [
+      [
+       1.0,
+       0.39099013805389404,
+       0.42168474197387695,
+       0.3472306728363037,
+       0.4810013473033905,
+       0.31058499217033386
+      ],
+      [
+       0.39099013805389404,
+       1.0,
+       0.44471073150634766,
+       0.4516802728176117,
+       0.42994675040245056,
+       0.3545081615447998
+      ],
+      [
+       0.42168474197387695,
+       0.44471073150634766,
+       0.9999999403953552,
+       0.3928799629211426,
+       0.6678028106689453,
+       0.3728119134902954
+      ],
+      [
+       0.3472306728363037,
+       0.4516802728176117,
+       0.3928799629211426,
+       1.0,
+       0.36349207162857056,
+       0.4814280569553375
+      ],
+      [
+       0.4810013473033905,
+       0.42994675040245056,
+       0.6678028106689453,
+       0.36349207162857056,
+       0.9999998807907104,
+       0.334026038646698
+      ],
+      [
+       0.31058499217033386,
+       0.3545081615447998,
+       0.3728119134902954,
+       0.4814280569553375,
+       0.334026038646698,
+       1.0
+      ]
+     ]
+    }
+   },
+   "offdiag_cos_teacher": 0.5950597524642944
+  },
+  "sw": {
+   "backbone": "xlmr",
+   "target_language": "sw_NEW",
+   "parallel": "data/proc/parallel_en-sw_matched.jsonl",
+   "parallel_sha256": "5bc2e792102acc6ae7f1146c99ea88945ceac74ede637a144f5c9e5de0a0b60f",
+   "retriever_step": 40000,
+   "block_size": 16,
+   "arms": {
+    "mlm": {
+     "run": "runs/lang_xlmrL_breadth_sw_mlm_s42",
+     "adapter_sha256": "b18251ee1221beba36178c14f696716edab75391b90f40c01cf94645f7eae939",
+     "objective": {
+      "align_weight": 0.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.05859375,
+      "acc@10": 0.25390625,
+      "cos_gold": 0.9829632639884949
+     },
+     "rel_error": 0.00030111647083685966,
+     "offdiag_cos": 0.9973382726311684,
+     "offdiag_cos_teacher": 0.980493638664484,
+     "n_blocks": 16
+    },
+    "point": {
+     "run": "runs/lang_xlmrL_breadth_sw_point_s42",
+     "adapter_sha256": "cf443e72ed87a889105cf6cd048099045cd871d75093efbc17e9fa326ec5810f",
+     "objective": {
+      "align_weight": 1.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.94140625,
+      "acc@10": 0.98828125,
+      "cos_gold": 0.3858541250228882
+     },
+     "rel_error": 0.6799158304929733,
+     "offdiag_cos": 0.16426788549870253,
+     "offdiag_cos_teacher": 0.980493638664484,
+     "n_blocks": 16
+    },
+    "rel": {
+     "run": "runs/lang_xlmrL_breadth_sw_rel_s42",
+     "adapter_sha256": "ab50f338c7ffb147ac70a3c0373894e5ec7d936df801f9fc393897564fd3fb81",
+     "objective": {
+      "align_weight": 1.0,
+      "rel_weight": 1.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.9453125,
+      "acc@10": 0.9921875,
+      "cos_gold": 0.7849966287612915
+     },
+     "rel_error": 0.1940073985606432,
+     "offdiag_cos": 0.5447328127920628,
+     "offdiag_cos_teacher": 0.980493638664484,
+     "n_blocks": 16
+    }
+   },
+   "figure": {
+    "sentences": [
+     {
+      "en": "The United States Strategic Command of the U.S. Department of Defense office is tracking the debris.",
+      "tgt": "Amri ya Kimkakati ya Marekani ya ofisi ya Idara ya Ulinzi ya Marekani inafuatilia vifusi."
+     },
+     {
+      "en": "The final score was a one-point victory, 21 to 20, ending the All Blacks' 15 game winning streak.",
+      "tgt": "Alama ya mwisho ilikuwa ushindi wa nukta moja, 21 hadi 20, na kumaliza mfuo wa ushindi wa michezo wa Weusi Wote."
+     },
+     {
+      "en": "The major religion in Moldova is Orthodox Christian.",
+      "tgt": "Dini kuu katika Moldova ni Ukristo wa Kiorthodoksi."
+     },
+     {
+      "en": "Moldova is a multi-ethnic republic that has suffered from ethnic conflict.",
+      "tgt": "Moldova ni taifa lenye makabila mngi ambayo yameteseka kutokana na migogoro ya kikabila."
+     },
+     {
+      "en": "The hot chocolate is up to Belgian standards. Fruit juices are pricey but excellent.",
+      "tgt": "Kinywaji moto cha chokoleti kinafikia viwango vya Ubelgiji. Sharubati za matunda ni bei ghali lakini ni bora."
+     },
+     {
+      "en": "Dr. Malar Balasubramanian, 29, was found in Blue Ash, Ohio, a suburb approximately 15 miles north of Cincinnati lying on the ground beside the road in a T-shirt and underwear in an apparently heavily medicated state.",
+      "tgt": "Dk. Malar Balasubramanian, mwenye umri wa miaka 29, alipatikana katika Blue Ash, Ohio, kitongoji kilichoko takriban maili 15 kaskazini mwa Cincinnati akiwa amelala chini kando ya barabara akiwa amevalia tishati na nguo za ndani katika hali iliyoonekana kuwa ya matumizi ya dawa nyingi."
+     }
+    ],
+    "gram_en": [
+     [
+      1.0000004768371582,
+      0.9733327031135559,
+      0.9796664118766785,
+      0.9822247624397278,
+      0.9810831546783447,
+      0.9836374521255493
+     ],
+     [
+      0.9733327031135559,
+      0.9999996423721313,
+      0.9697094559669495,
+      0.9730531573295593,
+      0.9730045795440674,
+      0.9750140309333801
+     ],
+     [
+      0.9796664118766785,
+      0.9697094559669495,
+      1.0,
+      0.9928586483001709,
+      0.9781548380851746,
+      0.9782498478889465
+     ],
+     [
+      0.9822247624397278,
+      0.9730531573295593,
+      0.9928586483001709,
+      1.0,
+      0.9809225797653198,
+      0.9812257885932922
+     ],
+     [
+      0.9810831546783447,
+      0.9730045795440674,
+      0.9781548380851746,
+      0.9809225797653198,
+      1.0,
+      0.9793452024459839
+     ],
+     [
+      0.9836374521255493,
+      0.9750140309333801,
+      0.9782498478889465,
+      0.9812257885932922,
+      0.9793452024459839,
+      1.0
+     ]
+    ],
+    "gram": {
+     "mlm": [
+      [
+       1.0000005960464478,
+       0.9979087114334106,
+       0.9967862963676453,
+       0.9973613023757935,
+       0.9977290034294128,
+       0.997516930103302
+      ],
+      [
+       0.9979087114334106,
+       0.9999997019767761,
+       0.9967284202575684,
+       0.9975132942199707,
+       0.9977766275405884,
+       0.9978790283203125
+      ],
+      [
+       0.9967862963676453,
+       0.9967284202575684,
+       0.9999999403953552,
+       0.9966190457344055,
+       0.9965137839317322,
+       0.9960728883743286
+      ],
+      [
+       0.9973613023757935,
+       0.9975132942199707,
+       0.9966190457344055,
+       1.000000238418579,
+       0.9979225993156433,
+       0.997819185256958
+      ],
+      [
+       0.9977290034294128,
+       0.9977766275405884,
+       0.9965137839317322,
+       0.9979225993156433,
+       0.9999998807907104,
+       0.9975792765617371
+      ],
+      [
+       0.997516930103302,
+       0.9978790283203125,
+       0.9960728883743286,
+       0.997819185256958,
+       0.9975792765617371,
+       0.9999999403953552
+      ]
+     ],
+     "point": [
+      [
+       0.9999998807907104,
+       0.08933621644973755,
+       0.06212551146745682,
+       0.12248805165290833,
+       0.05976340174674988,
+       0.3249683678150177
+      ],
+      [
+       0.08933621644973755,
+       0.9999998807907104,
+       0.08720662444829941,
+       0.22776275873184204,
+       0.14939822256565094,
+       0.07931860536336899
+      ],
+      [
+       0.06212551146745682,
+       0.08720662444829941,
+       1.0,
+       0.6628420352935791,
+       0.09765087813138962,
+       0.06041305139660835
+      ],
+      [
+       0.12248805165290833,
+       0.22776275873184204,
+       0.6628420352935791,
+       0.9999999403953552,
+       0.19496959447860718,
+       0.23375830054283142
+      ],
+      [
+       0.05976340174674988,
+       0.14939822256565094,
+       0.09765087813138962,
+       0.19496959447860718,
+       1.0000001192092896,
+       0.1449947953224182
+      ],
+      [
+       0.3249683678150177,
+       0.07931860536336899,
+       0.06041305139660835,
+       0.23375830054283142,
+       0.1449947953224182,
+       1.0000001192092896
+      ]
+     ],
+     "rel": [
+      [
+       1.0,
+       0.46233612298965454,
+       0.46396565437316895,
+       0.4787324070930481,
+       0.4482189118862152,
+       0.62181556224823
+      ],
+      [
+       0.46233612298965454,
+       1.0,
+       0.4906079173088074,
+       0.5467456579208374,
+       0.5085932016372681,
+       0.5044867992401123
+      ],
+      [
+       0.46396565437316895,
+       0.4906079173088074,
+       0.9999997615814209,
+       0.8122376203536987,
+       0.4957820475101471,
+       0.5187873244285583
+      ],
+      [
+       0.4787324070930481,
+       0.5467456579208374,
+       0.8122376203536987,
+       1.000000238418579,
+       0.5187733173370361,
+       0.5812020897865295
+      ],
+      [
+       0.4482189118862152,
+       0.5085932016372681,
+       0.4957820475101471,
+       0.5187733173370361,
+       0.9999999403953552,
+       0.5228922367095947
+      ],
+      [
+       0.62181556224823,
+       0.5044867992401123,
+       0.5187873244285583,
+       0.5812020897865295,
+       0.5228922367095947,
+       1.0
+      ]
+     ]
+    }
+   },
+   "offdiag_cos_teacher": 0.980493638664484
+  },
+  "zh": {
+   "backbone": "xlmr",
+   "target_language": "zh_NEW",
+   "parallel": "data/proc/parallel_en-zh_matched.jsonl",
+   "parallel_sha256": "0f667f6fd2c31c4e9c13c55876d1bd5d6ed15e0eb5a75f3d2af1b778192acdc3",
+   "retriever_step": 40000,
+   "block_size": 16,
+   "arms": {
+    "mlm": {
+     "run": "runs/lang_xlmrL_breadth_zh_mlm_s42",
+     "adapter_sha256": "731dc589194bcb8765b67a0b4d86097931838b11c94fe84cd922790d63f2f51b",
+     "objective": {
+      "align_weight": 0.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.1171875,
+      "acc@10": 0.35546875,
+      "cos_gold": 0.986316442489624
+     },
+     "rel_error": 0.0003200885603291681,
+     "offdiag_cos": 0.9976099170744419,
+     "offdiag_cos_teacher": 0.9801951684057713,
+     "n_blocks": 16
+    },
+    "point": {
+     "run": "runs/lang_xlmrL_breadth_zh_point_s42",
+     "adapter_sha256": "5363f2a1315ce173d5ff1ffcfafedbac67fbe8967315c82c8e92a51fb3a6254f",
+     "objective": {
+      "align_weight": 1.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.953125,
+      "acc@10": 1.0,
+      "cos_gold": 0.28476589918136597
+     },
+     "rel_error": 0.7027077190577984,
+     "offdiag_cos": 0.1525000985711813,
+     "offdiag_cos_teacher": 0.9801951684057713,
+     "n_blocks": 16
+    },
+    "rel": {
+     "run": "runs/lang_xlmrL_breadth_zh_rel_s42",
+     "adapter_sha256": "dbd7cf7139da51e1f9fea2cb81d3cd7977b2fbd9d0a7ac0b48fb8c99502860c8",
+     "objective": {
+      "align_weight": 1.0,
+      "rel_weight": 1.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.98046875,
+      "acc@10": 1.0,
+      "cos_gold": 0.7767994403839111
+     },
+     "rel_error": 0.2020522840321064,
+     "offdiag_cos": 0.536078579723835,
+     "offdiag_cos_teacher": 0.9801951684057713,
+     "n_blocks": 16
+    }
+   },
+   "figure": {
+    "sentences": [
+     {
+      "en": "To understand the Templars one must understand the context that prompted the creation of the order.",
+      "tgt": "要了解圣殿骑士，就必须了解促使圣殿骑士团成立的背景。"
+     },
+     {
+      "en": "The Portuguese destroyed it and rebuilt it under the name Casa Branca, only to abandon it after an earthquake in 1755.",
+      "tgt": "葡萄牙人毁灭了这座城并进行了重建，还将其命名为卡萨布兰卡 (Casa Branca) ，直到 1755 年地震后才遗弃了它。"
+     },
+     {
+      "en": "Mutations can have a variety of different effects depending on the type of mutation, the significance of the piece of genetic material affected and whether the cells affected are germ-line cells.",
+      "tgt": "突变会产生各种各样不同的影响，这取决于突变的类型、受影响遗传物质的重要性以及受影响的细胞是否为生殖系细胞。"
+     },
+     {
+      "en": "These theories look at what it is about certain people that make them want the things that they do and what things in their environment will make them do or not do certain things.",
+      "tgt": "这些理论研究为什么某些人想要做他们所做的事情，以及他们所处的环境中哪些事情会让他们做或不做某些事情。"
+     },
+     {
+      "en": "It also had no authority to override tax laws and tariffs between states.",
+      "tgt": "它也没有权力推翻各州之间的税法和关税。"
+     },
+     {
+      "en": "The Kruger National Park (KNP) lies in the north-east of South Africa and runs along the border of Mozambique in the east, Zimbabwe in the north, and the southern border is the Crocodile River.",
+      "tgt": "克鲁格国家公园 (KNP) 位于南非东北部，东部与莫桑比克接壤，北部与津巴布韦接壤，南部以鳄鱼河 (Crocodile River) 为边境。"
+     }
+    ],
+    "gram_en": [
+     [
+      1.0000003576278687,
+      0.9831133484840393,
+      0.9812196493148804,
+      0.9852376580238342,
+      0.9832261800765991,
+      0.9711493849754333
+     ],
+     [
+      0.9831133484840393,
+      1.0000001192092896,
+      0.9766982793807983,
+      0.9786738753318787,
+      0.9794818162918091,
+      0.9757600426673889
+     ],
+     [
+      0.9812196493148804,
+      0.9766982793807983,
+      0.9999998807907104,
+      0.9857504367828369,
+      0.9789396524429321,
+      0.9714038968086243
+     ],
+     [
+      0.9852376580238342,
+      0.9786738753318787,
+      0.9857504367828369,
+      1.0000001192092896,
+      0.9816721081733704,
+      0.9746532440185547
+     ],
+     [
+      0.9832261800765991,
+      0.9794818162918091,
+      0.9789396524429321,
+      0.9816721081733704,
+      0.9999998211860657,
+      0.9735111594200134
+     ],
+     [
+      0.9711493849754333,
+      0.9757600426673889,
+      0.9714038968086243,
+      0.9746532440185547,
+      0.9735111594200134,
+      1.0000001192092896
+     ]
+    ],
+    "gram": {
+     "mlm": [
+      [
+       1.0,
+       0.9979189038276672,
+       0.9971333146095276,
+       0.9968339800834656,
+       0.9981955289840698,
+       0.9969097375869751
+      ],
+      [
+       0.9979189038276672,
+       1.0000001192092896,
+       0.997316300868988,
+       0.9971365332603455,
+       0.9974662065505981,
+       0.9982982277870178
+      ],
+      [
+       0.9971333146095276,
+       0.997316300868988,
+       0.9999998807907104,
+       0.9976804852485657,
+       0.9967260956764221,
+       0.996803343296051
+      ],
+      [
+       0.9968339800834656,
+       0.9971365332603455,
+       0.9976804852485657,
+       1.0000001192092896,
+       0.9965288043022156,
+       0.9963821172714233
+      ],
+      [
+       0.9981955289840698,
+       0.9974662065505981,
+       0.9967260956764221,
+       0.9965288043022156,
+       1.0,
+       0.9967281818389893
+      ],
+      [
+       0.9969097375869751,
+       0.9982982277870178,
+       0.996803343296051,
+       0.9963821172714233,
+       0.9967281818389893,
+       1.000000238418579
+      ]
+     ],
+     "point": [
+      [
+       0.9999999403953552,
+       0.3094511926174164,
+       0.1376536786556244,
+       0.20280364155769348,
+       0.049565453082323074,
+       -0.020441025495529175
+      ],
+      [
+       0.3094511926174164,
+       0.9999998211860657,
+       0.08715207874774933,
+       0.04041767120361328,
+       0.056749697774648666,
+       0.2766234874725342
+      ],
+      [
+       0.1376536786556244,
+       0.08715207874774933,
+       1.0,
+       0.45490193367004395,
+       0.032894521951675415,
+       0.054347291588783264
+      ],
+      [
+       0.20280364155769348,
+       0.04041767120361328,
+       0.45490193367004395,
+       1.0,
+       -0.023799434304237366,
+       0.00275304913520813
+      ],
+      [
+       0.049565453082323074,
+       0.056749697774648666,
+       0.032894521951675415,
+       -0.023799434304237366,
+       1.0000001192092896,
+       -0.0027611050754785538
+      ],
+      [
+       -0.020441025495529175,
+       0.2766234874725342,
+       0.054347291588783264,
+       0.00275304913520813,
+       -0.0027611050754785538,
+       0.9999998807907104
+      ]
+     ],
+     "rel": [
+      [
+       1.0,
+       0.606277585029602,
+       0.5190784931182861,
+       0.5868664979934692,
+       0.5095210671424866,
+       0.4133684039115906
+      ],
+      [
+       0.606277585029602,
+       1.0,
+       0.487015962600708,
+       0.48133453726768494,
+       0.49932539463043213,
+       0.5444850325584412
+      ],
+      [
+       0.5190784931182861,
+       0.487015962600708,
+       1.0000003576278687,
+       0.6994240283966064,
+       0.5018917322158813,
+       0.4575139284133911
+      ],
+      [
+       0.5868664979934692,
+       0.48133453726768494,
+       0.6994240283966064,
+       1.0000003576278687,
+       0.48988693952560425,
+       0.4499482214450836
+      ],
+      [
+       0.5095210671424866,
+       0.49932539463043213,
+       0.5018917322158813,
+       0.48988693952560425,
+       1.0,
+       0.4578843414783478
+      ],
+      [
+       0.4133684039115906,
+       0.5444850325584412,
+       0.4575139284133911,
+       0.4499482214450836,
+       0.4578843414783478,
+       1.0
+      ]
+     ]
+    }
+   },
+   "offdiag_cos_teacher": 0.9801951684057713
+  },
+  "yo": {
+   "backbone": "xlmr",
+   "target_language": "yo_NG",
+   "parallel": "data/raw/parallel/en-yo.jsonl",
+   "parallel_sha256": "a0511e84ea67277f822c243184c2c270c17a65af00cf8eb870e136134a88c5eb",
+   "retriever_step": 40000,
+   "block_size": 16,
+   "arms": {
+    "mlm": {
+     "run": "runs/lang_xlmrL_v2_mlm_s42",
+     "adapter_sha256": "5eb9dede4e75d899fe99b3f2ba7b498f4fd9f4f592c70091e2c1872de259ccb1",
+     "objective": {
+      "align_weight": 0.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.0078125,
+      "acc@10": 0.0625,
+      "cos_gold": 0.9769822359085083
+     },
+     "rel_error": 0.000229482237045886,
+     "offdiag_cos": 0.9965544901788235,
+     "offdiag_cos_teacher": 0.9827591255307198,
+     "n_blocks": 16
+    },
+    "point": {
+     "run": "runs/lang_xlmrL_v2_point_s42",
+     "adapter_sha256": "505f1bd5e1ca080261e2dac2d9da6a6b08ab553b6536ad1a379aa0967c03cd45",
+     "objective": {
+      "align_weight": 1.0,
+      "rel_weight": 0.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.546875,
+      "acc@10": 0.78515625,
+      "cos_gold": 0.2980533540248871
+     },
+     "rel_error": 0.7214390747249126,
+     "offdiag_cos": 0.15910769533365965,
+     "offdiag_cos_teacher": 0.9827591255307198,
+     "n_blocks": 16
+    },
+    "rel": {
+     "run": "runs/lang_xlmrL_v2_rel_s42",
+     "adapter_sha256": "74134d0683077b80b37d579d91e91a19c17a87c09c98a63b4c00140ad9a11350",
+     "objective": {
+      "align_weight": 1.0,
+      "rel_weight": 1.0,
+      "mlm_weight": 1.0
+     },
+     "step": 20000,
+     "seed": 42,
+     "alignment": {
+      "acc@1": 0.59375,
+      "acc@10": 0.8203125,
+      "cos_gold": 0.7793528437614441
+     },
+     "rel_error": 0.14489936688914895,
+     "offdiag_cos": 0.6127104796469212,
+     "offdiag_cos_teacher": 0.9827591255307198,
+     "n_blocks": 16
+    }
+   },
+   "figure": {
+    "sentences": [
+     {
+      "en": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+      "tgt": "“Ní báyìí a ní àwọn ẹku olóṣù mẹ́rin tí kò ní dayabẹ́tìsì tẹ́lẹ̀tẹ́lẹ̀ tó ti ní ayabẹ́tìsì̀,” o ṣe àfikún."
+     },
+     {
+      "en": "Dr. Ehud Ur, professor of medicine at Dalhousie University in Halifax, Nova Scotia and chair of the clinical and scientific division of the Canadian Diabetes Association cautioned that the research is still in its early days.",
+      "tgt": "Dókítà Ehud, akọ́ṣẹmọṣẹ́ ìmọ̀ ogun ní ilé ẹ̀kọ́ gíga Dalhousie ní Halifax, Nova Scotia àti alága ìpín ti ìṣègùn àti ìmọ̀ síẹ̀nsì ti Ẹgbé Ìtọ ṣúggà ti Ará Ìlú Canada sọ pé ìwádìí náà ṣì jẹ́ tuntun."
+     },
+     {
+      "en": "Like some other experts, he is skeptical about whether diabetes can be cured, noting that these findings have no relevance to people who already have Type 1 diabetes.",
+      "tgt": "Bí àwọn àkọ́ṣẹ́mọṣẹ́, ó ṣiyèméjì bóyá àrùn ìtọ ṣúgá lè ní ìwòsàn, tí ó sì mọ̀ pé kò wúlò fún àwọn tó bá ní àrùn ìtọ ṣúgá Type 1."
+     },
+     {
+      "en": "On Monday, Sara Danius, permanent secretary of the Nobel Committee for Literature at the Swedish Academy, publicly announced during a radio program on Sveriges Radio in Sweden the committee, unable to reach Bob Dylan directly about winning the 2016 Nobel Prize in Literature, had abandoned its efforts to reach him.",
+      "tgt": "Ní ọjọ́ Ajé, Sara Danius, akọ̀wé àgbà ti ẹgbẹ́ Nobel fún ìtàn àròsọ ní ilé ẹ̀ka Swedin, tí wọ́n kéde ní ètò kan lóri rẹ́díò lóri rẹ́díò Svergies ní Sweden, àwọn ẹgbk kò lè dé ọ̀dọ̀ BobDylan nípa bíborí ní 2016 Nobel Prize Literature, ó ti rẹ̀ wọ́n láti kàn si."
+     },
+     {
+      "en": "Danius said, \"Right now we are doing nothing. I have called and sent emails to his closest collaborator and received very friendly replies. For now, that is certainly enough.\"",
+      "tgt": "Daniusi wipe, “Nisin a o se nkankan. Mo ti meeli ranse mo de ti pe si awon ajo sise timo timo re won de fun mi lesi to loyaya. Fun igba yi, o daniloju pe iyen ti to.”"
+     },
+     {
+      "en": "Previously, Ring's CEO, Jamie Siminoff, remarked the company started when his doorbell wasn't audible from his shop in his garage.",
+      "tgt": "Tẹ́lẹ̀rí, olùdarí àgbà iléeṣẹ́ Ring, Jamie Siminoff ní iléeṣẹ́ náà bẹ̀rẹ̀ iṣẹ́ nígbà tí aago ẹnu ọ̀nà òhun kò dún sókè látinú ṣọ́ọ̀bù dé inú gáràjì."
+     }
+    ],
+    "gram_en": [
+     [
+      1.0,
+      0.9889033436775208,
+      0.9912914037704468,
+      0.9826207756996155,
+      0.9859771728515625,
+      0.9820984601974487
+     ],
+     [
+      0.9889033436775208,
+      0.9999998211860657,
+      0.9936959147453308,
+      0.9861074686050415,
+      0.9883183836936951,
+      0.9830106496810913
+     ],
+     [
+      0.9912914037704468,
+      0.9936959147453308,
+      1.0000001192092896,
+      0.9837639331817627,
+      0.9857991337776184,
+      0.9808112978935242
+     ],
+     [
+      0.9826207756996155,
+      0.9861074686050415,
+      0.9837639331817627,
+      0.9999998211860657,
+      0.9903029799461365,
+      0.9856749773025513
+     ],
+     [
+      0.9859771728515625,
+      0.9883183836936951,
+      0.9857991337776184,
+      0.9903029799461365,
+      1.000000238418579,
+      0.9873313903808594
+     ],
+     [
+      0.9820984601974487,
+      0.9830106496810913,
+      0.9808112978935242,
+      0.9856749773025513,
+      0.9873313903808594,
+      0.9999998211860657
+     ]
+    ],
+    "gram": {
+     "mlm": [
+      [
+       1.0,
+       0.9988101124763489,
+       0.9986855983734131,
+       0.9990325570106506,
+       0.9915938377380371,
+       0.9991987943649292
+      ],
+      [
+       0.9988101124763489,
+       1.000000238418579,
+       0.9986891150474548,
+       0.999135434627533,
+       0.991665244102478,
+       0.9990279674530029
+      ],
+      [
+       0.9986855983734131,
+       0.9986891150474548,
+       1.0000004768371582,
+       0.9989356398582458,
+       0.990121066570282,
+       0.9986609816551208
+      ],
+      [
+       0.9990325570106506,
+       0.999135434627533,
+       0.9989356398582458,
+       1.0000001192092896,
+       0.992121160030365,
+       0.9992315173149109
+      ],
+      [
+       0.9915938377380371,
+       0.991665244102478,
+       0.990121066570282,
+       0.992121160030365,
+       1.0000001192092896,
+       0.9925050139427185
+      ],
+      [
+       0.9991987943649292,
+       0.9990279674530029,
+       0.9986609816551208,
+       0.9992315173149109,
+       0.9925050139427185,
+       1.0000001192092896
+      ]
+     ],
+     "point": [
+      [
+       1.0,
+       0.07444781064987183,
+       0.6255282163619995,
+       -0.03320293873548508,
+       0.07739672064781189,
+       0.1494571566581726
+      ],
+      [
+       0.07444781064987183,
+       0.9999998807907104,
+       0.05225541070103645,
+       0.291421115398407,
+       0.02286509796977043,
+       0.0653388574719429
+      ],
+      [
+       0.6255282163619995,
+       0.05225541070103645,
+       0.9999998807907104,
+       0.03321508690714836,
+       -0.029264159500598907,
+       0.15875841677188873
+      ],
+      [
+       -0.03320293873548508,
+       0.291421115398407,
+       0.03321508690714836,
+       0.9999997615814209,
+       0.20099768042564392,
+       0.206045001745224
+      ],
+      [
+       0.07739672064781189,
+       0.02286509796977043,
+       -0.029264159500598907,
+       0.20099768042564392,
+       1.0,
+       -0.049749705940485
+      ],
+      [
+       0.1494571566581726,
+       0.0653388574719429,
+       0.15875841677188873,
+       0.206045001745224,
+       -0.049749705940485,
+       1.0000001192092896
+      ]
+     ],
+     "rel": [
+      [
+       1.0,
+       0.6212486028671265,
+       0.707935094833374,
+       0.5510292053222656,
+       0.6511074304580688,
+       0.5762506723403931
+      ],
+      [
+       0.6212486028671265,
+       0.9999999403953552,
+       0.6045233011245728,
+       0.6298266649246216,
+       0.5894166827201843,
+       0.5692999362945557
+      ],
+      [
+       0.707935094833374,
+       0.6045233011245728,
+       1.0000003576278687,
+       0.5495131015777588,
+       0.5488178730010986,
+       0.6016744375228882
+      ],
+      [
+       0.5510292053222656,
+       0.6298266649246216,
+       0.5495131015777588,
+       0.9999998807907104,
+       0.6147830486297607,
+       0.6104013323783875
+      ],
+      [
+       0.6511074304580688,
+       0.5894166827201843,
+       0.5488178730010986,
+       0.6147830486297607,
+       1.0,
+       0.5550230741500854
+      ],
+      [
+       0.5762506723403931,
+       0.5692999362945557,
+       0.6016744375228882,
+       0.6104013323783875,
+       0.5550230741500854,
+       1.0000001192092896
+      ]
+     ]
+    }
+   },
+   "offdiag_cos_teacher": 0.9827591255307198
+  }
+ }
+}

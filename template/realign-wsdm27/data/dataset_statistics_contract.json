@@ -1,0 +1,62 @@
+{
+  "schema": "realign-wsdm27-dataset-statistics-v1",
+  "generated_from": "locked evaluation files; line counts and SHA-256 verified 2026-08-17",
+  "collections": [
+    {
+      "collection": "MIRACL",
+      "language": "yo",
+      "task": "monolingual",
+      "topics": {"path": "data/raw/miracl/yo/topics.tsv", "lines": 119, "sha256": "b24558e43e1965d5cfe7440a5bf3bf66d70529474ff76e64bfa72026129b2d2e"},
+      "corpus": {"path": "data/raw/miracl/yo/corpus.jsonl", "lines": 49043, "sha256": "3a6ac04df29e4acf6337a4e93ef0688f95bff2d0df672d9a9cd8e0c651675263"},
+      "qrels": {"path": "data/raw/miracl/yo/qrels.tsv", "lines": 1188, "sha256": "39a219ef0b593f6056e4ad1d65b9c03345730efa5107f0abd4a4a44ef2f6f0d2"}
+    },
+    {
+      "collection": "MIRACL",
+      "language": "sw",
+      "task": "monolingual",
+      "topics": {"path": "data/raw/miracl/sw/topics.tsv", "lines": 482, "sha256": "15cde3f614cb75b3106fb4606a16162140ee157da22c4a57aae756571788b722"},
+      "corpus": {"path": "data/raw/miracl/sw/corpus.jsonl", "lines": 131924, "sha256": "23762236979d25b7384b8ba9bf47d6616f46b5d235a53f35e52f18d42a89557d"},
+      "qrels": {"path": "data/raw/miracl/sw/qrels.tsv", "lines": 5092, "sha256": "a1e6438ac732dabd9a24fd5c8dfc0c64168aea81ff477d8b1986fde5ad193a63"}
+    },
+    {
+      "collection": "VieQuAD",
+      "language": "vi",
+      "task": "monolingual",
+      "topics": {"path": "data/raw/generalization/vi/topics.tsv", "lines": 2048, "sha256": "da93a8b312c820348727736f523512590d866460afad1905e116308a4ef180ab"},
+      "corpus": {"path": "data/raw/generalization/vi/corpus.jsonl", "lines": 2490, "sha256": "cf9aaeca99668f6d59b65533ce47c69b25a9c48960ab8be665115ec274825ce6"},
+      "qrels": {"path": "data/raw/generalization/vi/qrels.tsv", "lines": 4096, "sha256": "3fe1306abf51332280361ea12bb44961ce7b686bde6667917b4bab50db347748"}
+    },
+    {
+      "collection": "MIRACL",
+      "language": "id",
+      "task": "monolingual",
+      "topics": {"path": "data/raw/generalization/id/topics.tsv", "lines": 960, "sha256": "c5d9d5de2913beeb003ee0ef63e4537c2f632940ed077bfb2e9e8a3b5943096d"},
+      "corpus": {"path": "data/raw/generalization/id/corpus.jsonl", "lines": 1446315, "sha256": "0951e480ba60f7a0acabb5f87123d782edc31b6e7d9476f8e50d70b01f2e8989"},
+      "qrels": {"path": "data/raw/generalization/id/qrels.tsv", "lines": 9668, "sha256": "6270863499b1be946be0883e8815b52ffb21e56181e9dc67596eaeb61494a61c"}
+    },
+    {
+      "collection": "MIRACL",
+      "language": "th",
+      "task": "monolingual",
+      "topics": {"path": "data/raw/generalization/th/topics.tsv", "lines": 733, "sha256": "6ef23316d1224d9fef9e3f8bc2fdf527dad1a3bba98657617398c226503f5a46"},
+      "corpus": {"path": "data/raw/generalization/th/corpus.jsonl", "lines": 542166, "sha256": "2f12c9959e3c9ce8c47d3cc6209794f7b8e261948c87ca9fd90c3eb359d30a60"},
+      "qrels": {"path": "data/raw/generalization/th/qrels.tsv", "lines": 7573, "sha256": "81097e891775f67a9b98d41309f9c452dc4e09572b0cbf4952d4107ed0fe1407"}
+    },
+    {
+      "collection": "MIRACL",
+      "language": "zh",
+      "task": "monolingual",
+      "topics": {"path": "data/raw/generalization/zh/topics.tsv", "lines": 393, "sha256": "5b284a9aabf08bb2d1c88ed7ea276025c9d23846457c5350dc8d391b5e0d0a13"},
+      "corpus": {"path": "data/raw/generalization/zh/corpus.jsonl", "lines": 4934368, "sha256": "87a131ae5c46f5fb1ed9bee7bc8239960385e49efa3a89f2b6c61e1760c5e26c"},
+      "qrels": {"path": "data/raw/generalization/zh/qrels.tsv", "lines": 3928, "sha256": "5546474d3dc8139014e6571e9f4041848bb0a314ca6d2d4bac708174d71c59eb"}
+    },
+    {
+      "collection": "CIRAL",
+      "language": "en-to-yo",
+      "task": "cross-language",
+      "topics": {"path": "data/raw/ciral/yo/topics.tsv", "lines": 554, "sha256": "157bb6098d35182a7d001d0617dcb86c6f6fcbbebff0c2b5a1f32e22ad8d4849"},
+      "corpus": {"path": "data/raw/ciral/yo/corpus.jsonl", "lines": 82095, "sha256": "1838984f7a53e9e9f5db64e660f96597bc55a4bc3249f7cac517cf45642b2d2e"},
+      "qrels": {"path": "data/raw/ciral/yo/qrels.tsv", "lines": 10569, "sha256": "2cdb946d6fa1f49f84fc08399c5677fb62a346a65d98f9956a483b44eb7dd627"}
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "protocol": "wsdm27-realign-v3-drdecr-query-passage-repair",
+  "label": "matched-style-port-not-author-native",
+  "locked_at": "2026-08-16T21:22:00+08:00",
+  "scores_observed_before_lock": true,
+  "amendments": [
+    {
+      "at": "2026-08-16T21:00:00+08:00",
+      "affected_scores_observed": true,
+      "change": "invalidate the pair-loss-only PairDistill port; restore the common retrieval anchor and official pair_loss_alpha=3 under the separate v2 PairDistill contract"
+    },
+    {
+      "at": "2026-08-16T21:22:00+08:00",
+      "affected_scores_observed": true,
+      "change": "invalidate the query-only DR.DECR representation port after the pinned PrimeQA recipe re-audit showed query_weight=0.5 and an explicit passage-representation MSE branch; use 0.5 query plus 0.5 mean positive/negative passage representation KD, then rerun every DR.DECR cell without a sign gate"
+    },
+    {
+      "at": "2026-08-18T08:45:00+08:00",
+      "affected_scores_observed": true,
+      "change": "invalidate and rerun all Chinese direct and matched-port cells after a Unicode-aware audit found one final-evaluation query in the translated training manifest; exclude its complete four-row connected component, repair one canonical train/dev component split, and require zero residual query, judged-document and positive-document overlap without using outcome scores"
+    }
+  ],
+  "common": {
+    "backbone": "xlm-roberta-large",
+    "model_revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+    "retriever": "runs/ret_xlmrL_v2/retriever_last.pt",
+    "retriever_sha256": "54d2bc394cba7ad9af84c78f7c1f920abbd9860d46f1d414778ab199ea835b02",
+    "retriever_step": 40000,
+    "trainable": "target_adapter_only",
+    "trainable_parameters": 3220992,
+    "updates": 20000,
+    "batch_size": 8,
+    "learning_rate": 0.0001,
+    "warmup": 500,
+    "seeds": [42, 7, 23],
+    "languages": ["yo", "sw", "zh"],
+    "relalign_weight": 1.0,
+    "release": "fixed_final_checkpoint_all_cells"
+  },
+  "methods": {
+    "pairdistill": {
+      "official_source": "external/PairDistill@a7d2fb927227941c0020207847ef349b2d49328f",
+      "official_equation_file_sha256": "cb9fed8aee4c9e20181cf94ca8f1642534567c4f7469db6993cb53f2c438954a",
+      "official_recipe_file_sha256": "38f7a624fb8151e5baab4bf1d7f48b49bc63c62eb8d75547a8fff53fed00f3db",
+      "pair_loss_alpha": 3.0,
+      "only_pair_loss": false,
+      "anchor": "mean CLIR/monolingual in-batch explicit-negative cross-entropy",
+      "objective": "common in-batch explicit-negative CE plus 3 times mean KL(student [positive,negative] || sigmoid teacher margin) over CLIR and monolingual routes",
+      "deviations": [
+        "frozen XLM-R-large retriever and target adapter instead of native ColBERTv2 training",
+        "common 2B-candidate in-batch explicit-negative CE substitutes the native ColBERT base and in-batch losses",
+        "one positive/negative pair per query from the common manifest instead of native nway=64",
+        "pinned cross-encoder margin substitutes unavailable native absolute teacher and pair annotations and is converted to a pairwise probability"
+      ]
+    },
+    "lancer": {
+      "official_source": "external/lancer@acf2cab9d5f2714daac014090c752e321713e492",
+      "official_file_sha256": "700affa0fe08c2e2cdf8d5595872bdb547858c2618d8de3f54ccfa032c76812b",
+      "objective": "explicit-negative ranking CE plus absolute feature/language Pearson-correlation penalty",
+      "deviations": [
+        "target adapter only instead of jointly trained shared LaBSE encoder",
+        "English/target common-manifest views instead of 3M mC4 examples over 16 languages",
+        "fixed unit weights instead of native multi-epoch resource budget"
+      ]
+    },
+    "drdecr": {
+      "official_source": "external/primeqa@a1e46325d60569b145326fcb6d29c0adc8a81c07",
+      "official_equation_file_sha256": "845f2de1f0afc1f85898ad884bab348855aea63d53fbc99c4774f3fc7ee96e2b",
+      "official_recipe_file_sha256": "e537a84868e7864e415e8cb63e9629d2798e3bf8cbd7a497d11cc0698a105ebd",
+      "official_parallel_builder_sha256": "21b2736a7d497789a33c9b051ad92749a79567343e9612f5d345bdb617ff39cc",
+      "query_weight": 0.5,
+      "representation_views": "query plus passages",
+      "objective": "10k steps of 0.5 greedy query-token MSE plus 0.5 mean greedy positive/negative passage-token MSE, then 10k relevance-distribution KD at temperature 2",
+      "deviations": [
+        "common MS MARCO translated manifest instead of NQ plus XOR-TyDi plus OPUS pipeline",
+        "frozen English teacher and target adapter only",
+        "translated query, positive and negative views substitute the native parallel-query and same-English-passage representation pairs",
+        "greedy token alignment is applied to both translated queries and translated passages; native PrimeQA aligns queries but its passage strings are already identical",
+        "padding is excluded from every greedy token alignment",
+        "20k common budget split equally between the two native stages"
+      ]
+    }
+  },
+  "manifests": {
+    "yo": {
+      "path": "data/proc/realign_td_hard_manifest.jsonl",
+      "meta": "data/proc/realign_td_hard_manifest.meta.json",
+      "sha256": "79b44d6c3ad8bb651ad1e4229012662c77d04e10c1a51c0ce065c94e4fbf9975",
+      "target_module": "yo_NG"
+    },
+    "sw": {
+      "status": "ready",
+      "path": "data/proc/published_port_sw_manifest.jsonl",
+      "meta": "data/proc/published_port_sw_manifest.meta.json",
+      "sha256": "cef62628c8267e8061b73e60ac728fdb81d09a6f83c55d328114fd26d4a85613",
+      "target_module": "sw_NEW",
+      "target_code": "swh_Latn",
+      "source_manifest_sha256": "79b44d6c3ad8bb651ad1e4229012662c77d04e10c1a51c0ce065c94e4fbf9975"
+    },
+    "zh": {
+      "status": "ready",
+      "path": "data/proc/published_port_zh_manifest_v2.jsonl",
+      "meta": "data/proc/published_port_zh_manifest_v2.meta.json",
+      "meta_sha256": "ece62f08b8086b60fc7369115a9ef0cf8daad5ab5082f253a6a6c167e5700b1d",
+      "sha256": "3e8a759f5ed71e57694ee9a73f9b01655c5a0e6cd9c005cf69aa89a46a5ce223",
+      "target_module": "zh_NEW",
+      "target_code": "zho_Hans",
+      "source_manifest_sha256": "79b44d6c3ad8bb651ad1e4229012662c77d04e10c1a51c0ce065c94e4fbf9975",
+      "translation_cache_sha256": "387d578e354f6a574c6d96b7c1d7c174f0df79a1369684542cf7ad8ee3700889",
+      "builder_sha256": "f89820305c79a68b11fff3a266021ad8f36fc2fc3264c0f2814d71b26c278018",
+      "fallback_recipe": "lossy_utf8_repair_ascii_disambiguation_beam4_norepeat_v6",
+      "fallback_model": "facebook/nllb-200-3.3B@1a07f7d195896b2114afcb79b7b57ab512e7b43e",
+      "fallback_source_count": 38,
+      "fallback_affected_train_rows": 53,
+      "fallback_affected_dev_rows": 0,
+      "requires_eval_overlap_gate": true,
+      "eval_topics_sha256": "5b284a9aabf08bb2d1c88ed7ea276025c9d23846457c5350dc8d391b5e0d0a13",
+      "eval_qrels_sha256": "5546474d3dc8139014e6571e9f4041848bb0a314ca6d2d4bac708174d71c59eb",
+      "eval_corpus_sha256": "87a131ae5c46f5fb1ed9bee7bc8239960385e49efa3a89f2b6c61e1760c5e26c",
+      "excluded_eval_overlap_rows": 4,
+      "repair_script_sha256": "4b84965a1d5fb1cb164738591e41fc67b0c84cfdb6c2fff81270c09ecc8f2693"
+    }
+  }
+}
