@@ -93,9 +93,54 @@ All other arguments, data order, initialization, budget, and checkpoint rule
 must remain identical. The locked multi-language and published-objective
 contracts in configs/ record the full experiment design.
 
-## Anonymous review
+## Paper and supplementary material
 
-This repository is identity-bearing. Do not place its URL in an anonymous
-submission. If reviewers need repository access, use a genuinely anonymized
-mirror and verify that its history, metadata, and linked files contain no
-author identifiers.
+- Paper: Long S. T. Nguyen, Cong-Duy Nguyen, Anh Tuan Luu, Vu N. Duong, and
+  Tho T. Quan. *Sentence Matching Is Not Enough: Relational Geometry Transfer
+  for Post-Hoc Language Expansion of Retrievers.* WSDM '27.
+  https://doi.org/10.1145/3862322.3863660
+- Supplementary material (per-seed effects, perplexity control, provenance,
+  mechanism controls, and post hoc analyses):
+  [paper/RELATE_WSDM27_supplement.pdf](paper/RELATE_WSDM27_supplement.pdf)
+
+## Over-dispersion diagnostic
+
+Before adding RELATE to a new route, check whether point alignment has left the
+target batch far from the teacher's angular scale. The check needs no relevance
+judgments and works with any encoder: embed the same held-out parallel
+sentences with the frozen source route and with the new target route, save
+both as `[N, D]` `.npy` arrays (row i of each file is the same pair), and run
+
+~~~bash
+python scripts/check_route_scale.py --teacher en.npy --target tgt.npy --block 64
+~~~
+
+A strongly negative `scale_gap` together with high `acc@1` is the
+over-dispersion pattern that RELATE corrects. Low relational error with
+near-chance `acc@1` indicates collapse, not transfer.
+
+## Post hoc analyses
+
+The supplementary Section S7 reports analyses run after the main experiments:
+mechanism controls on three languages (including a two-moment target),
+relational-weight sensitivity, smaller bitext subsets, reproduction on a single
+GPU type, and training cost. Their summary statistics are in
+template/realign-wsdm27/data/camera_ready_results.json; the job list is
+configs/camera_ready_jobs.tsv and the trainer is
+src/xir/training/train_adapter_on_retriever_camera.py. The interleaved cost
+benchmark is scripts/bench_relate_overhead.py.
+
+## Citation
+
+~~~bibtex
+@inproceedings{nguyen2027relate,
+  author    = {Nguyen, Long S. T. and Nguyen, Cong-Duy and Luu, Anh Tuan and
+               Duong, Vu N. and Quan, Tho T.},
+  title     = {Sentence Matching Is Not Enough: Relational Geometry Transfer
+               for Post-Hoc Language Expansion of Retrievers},
+  booktitle = {Proceedings of the Twentieth ACM International Conference on
+               Web Search and Data Mining (WSDM '27)},
+  year      = {2027},
+  doi       = {10.1145/3862322.3863660}
+}
+~~~

@@ -76,6 +76,8 @@ template/realign-wsdm27/main*.tex
 
 # Public release allowlist
 scripts/*
+!scripts/check_route_scale.py
+!scripts/bench_relate_overhead.py
 !scripts/audit_eval_overlap.py
 !scripts/audit_translated_manifest_eval_overlap.py
 !scripts/build_core_bitext_neighbors.py
